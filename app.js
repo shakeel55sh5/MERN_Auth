@@ -43,6 +43,11 @@ app.use(session({
 
 
 // routes
+app.use((req,res,next) => {
+    res.locals.isAuthenticated = req.session.isAuthenticated;
+    res.locals.user = req.session.user || null ;
+    next()
+})
 app.use(authRouter)
 
 app.get("/", (req,res,next) => {

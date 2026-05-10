@@ -52,7 +52,7 @@ exports.postLogin = async (req,res,next) => {
                 }else {
                     req.session.user = user
                     req.session.isAuthenticated = true
-                    return res.render("success/congratulation")
+                    return res.redirect("/congratulation")
                 }
             }}
     catch(err)  {
@@ -60,3 +60,14 @@ exports.postLogin = async (req,res,next) => {
         res.redirect("/login")
     }
 };
+
+exports.postLogout = (req,res,next) => {
+    req.session.destroy((err) => {
+        if(err){
+            console.log('error in logout', err)
+            res.redirect("/")
+        }
+        res.clearCookie("connect.sid")
+        res.redirect("/login")
+    })
+}
