@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment variables (Secrets)
+.env
+
+# Build folders
+dist/
+build/
+
+# Debug logs
+npm-debug.log*
+yarn-error.log*
+
+# OS metadata
+.DS_Store

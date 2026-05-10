@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+</head>
+<body>
+    <h1>Welcome to Signup</h1>
+    <form action="/signup" method="post">
+        <input type="text" name="name">
+        <input type="email" name="email">
+        <input type="password" name="password">
+        userType: <select name="userType">
+            <option value="guest">guest</option>
+            <option value="authenticated">Authenticated</option>
+            <option value="admin">admin</option>
+        </select>
+        <button type="submit">Signup</button>
+    </form>
+</body>
+</html>
