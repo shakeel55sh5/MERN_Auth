@@ -1,8 +1,12 @@
 // core modules
 const express = require('express')
+const session = require('express-session')
 
 // db modules
 const mongoose = require('mongoose')
+const MongoStore = require('connect-mongo').default;
+
+// local modules
 const User = require('./model/user')
 const { authRouter } = require('./router/authRouter')
 
@@ -20,14 +24,27 @@ mongoose.connect(dbURL).then(()=>{
 }).catch((err) => {
     console.log('error connecting to database', err)
 })
-
 // view engine
 app.set('view engine','ejs')
 app.set('views' ,'views')
 app.use(express.urlencoded())
 
+// session middleware
+app.use(session({
+    secret: 'mysecretkey',
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+        mongoUrl: dbURL,
+        collectionName: 'sessions'
+    }),
+    cookie: { maxAge: 1000 * 60 * 60 * 24 }
+}))
+
+
 // routes
 app.use(authRouter)
+
 app.get("/", (req,res,next) => {
     res.render("public/index")
 })
